@@ -46,10 +46,16 @@ int OPENSSL_issetugid(void)
 
 int OPENSSL_issetugid(void)
 {
+//Start of 3ds branch modification.
+#if 0
 #ifdef OSSL_IMPLEMENT_GETAUXVAL
     return getauxval(AT_SECURE) != 0;
 #else
     return getuid() != geteuid() || getgid() != getegid();
 #endif
+#endif
+    //3DS doesn't have user ID.
+    return 0;
+//End of 3ds branch modification.
 }
 #endif
